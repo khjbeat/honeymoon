@@ -203,6 +203,12 @@ nav.tabs button{width:58px;height:50px;background:none;border:0;border-radius:14
 nav.tabs button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-selected="true"]{color:var(--lake-ink);font-weight:600;background:var(--lake-soft)}
 .hidden{display:none}
+.viewer{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.viewer .vbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.viewer .vname{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer .vbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--line)}
+.viewer canvas,.viewer img{display:block;width:100%;max-width:900px;height:auto;background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.viewer .vmsg{font-size:14px;color:var(--muted);padding:24px;text-align:center}
 @media (prefers-reduced-motion:no-preference){.view{animation:fade .25s ease}@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
 </style>
 </head>
@@ -897,10 +903,63 @@ async function loadDocs(){
 }
 document.addEventListener("click", async e=>{
   const o=e.target.closest("[data-docopen]"), d=e.target.closest("[data-docdel]");
-  if (o){ const rec = await docTx("readonly", st=>st.get(o.dataset.docopen)); if(!rec) return;
-    const url=URL.createObjectURL(rec.blob); const a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),60000); }
+  if (o){ const rec = await docTx("readonly", st=>st.get(o.dataset.docopen)); if(!rec) return; openViewer(rec); }
   if (d){ if(!confirm("이 서류를 이 폰에서 지울까요?")) return; await docTx("readwrite", st=>st.delete(d.dataset.docdel)); loadDocs(); }
 });
+/* ---------- 서류 뷰어: 앱 안에서 열기 (아이폰 홈 화면 앱은 새 창으로 파일을 못 열어요) ---------- */
+const PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+const PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+let pdfjsReady = null;
+function loadPdfJs(){
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (pdfjsReady) return pdfjsReady;
+  pdfjsReady = new Promise((res, rej) => {
+    const s=document.createElement("script"); s.src=PDFJS_URL;
+    s.onload=()=>{ try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER; res(window.pdfjsLib); } catch(err){ rej(err); } };
+    s.onerror=()=>{ pdfjsReady=null; rej(new Error("load")); };
+    document.head.appendChild(s);
+  });
+  return pdfjsReady;
+}
+let viewerUrl = null;
+function closeViewer(){ const v=document.getElementById("viewer"); if (v) v.remove(); if (viewerUrl){ URL.revokeObjectURL(viewerUrl); viewerUrl=null; } document.body.style.overflow=""; }
+async function openViewer(rec){
+  closeViewer();
+  const v=document.createElement("div"); v.id="viewer"; v.className="viewer"; v.setAttribute("role","dialog"); v.setAttribute("aria-label", rec.name);
+  const canShare = !!(navigator.canShare && (()=>{ try { return navigator.canShare({files:[new File([rec.blob], rec.name, {type: rec.type||"application/pdf"})]}); } catch(e){ return false; } })());
+  v.innerHTML = '<div class="vbar"><button class="btn" id="vclose">닫기</button><div class="vname">'+esc(rec.name)+'</div>'+(canShare?'<button class="btn" id="vshare">공유·저장</button>':'')+'</div><div class="vbody" id="vbody"><div class="vmsg">여는 중…</div></div>';
+  document.body.appendChild(v); document.body.style.overflow="hidden";
+  document.getElementById("vclose").onclick = closeViewer;
+  const sb=document.getElementById("vshare");
+  if (sb) sb.onclick = async () => { try { await navigator.share({files:[new File([rec.blob], rec.name, {type: rec.type||"application/pdf"})], title: rec.name}); } catch(e){} };
+  const body=document.getElementById("vbody");
+  const isPdf = (rec.type||"").indexOf("pdf")>=0 || /\.pdf$/i.test(rec.name);
+  if (!isPdf){
+    viewerUrl = URL.createObjectURL(rec.blob);
+    body.innerHTML = '<img alt="'+esc(rec.name)+'" src="'+viewerUrl+'">';
+    return;
+  }
+  try {
+    const lib = await loadPdfJs();
+    const data = new Uint8Array(await rec.blob.arrayBuffer());
+    const pdf = await lib.getDocument({data}).promise;
+    body.innerHTML = "";
+    const w = Math.min(body.clientWidth - 24, 900), dpr = Math.min(window.devicePixelRatio||1, 2);
+    for (let i=1; i<=pdf.numPages; i++){
+      if (!document.getElementById("viewer")) return;
+      const page = await pdf.getPage(i);
+      const base = page.getViewport({scale:1});
+      const vp = page.getViewport({scale: (w/base.width)*dpr});
+      const c=document.createElement("canvas"); c.width=vp.width; c.height=vp.height; c.setAttribute("aria-label", rec.name+" "+i+"쪽");
+      body.appendChild(c);
+      await page.render({canvasContext: c.getContext("2d"), viewport: vp}).promise;
+    }
+  } catch(err){
+    console.error('viewer', err);
+    body.innerHTML = '<div class="vmsg">이 기기에서 PDF 뷰어를 불러오지 못했어요. 인터넷이 될 때 한 번 열면 그다음부턴 오프라인에서도 열려요.'+(canShare?'<br><br>지금은 위의 <b>공유·저장</b>으로 파일 앱이나 다른 앱에서 열어 보세요.':'')+'</div>';
+  }
+}
+document.addEventListener("keydown", e=>{ if (e.key==="Escape") closeViewer(); });
 const _render = render;
 render = function(){ _render(); applyTheme(); if (tab==="info") loadDocs(); if (tab==="day") loadWx(DAYS[sel].date); if (tab==="today") loadWx(tIdx>=0?DAYS[tIdx].date:DAYS[0].date); };
 render();
