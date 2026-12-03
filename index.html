@@ -259,11 +259,16 @@ const DAYS = [
  },
  {date:"2026-12-14", c:"au", place:"시드니", title:"본다이에서 쿠지까지 바닷길 걷기",
   stay:{kind:"hotel", name:"뷰 시드니", meta:"2박째 · 노스시드니", q:VIEW_SYD},
-  times:[["오전","본다이에서 브런치 후 아이스버그 풀"],["낮","본다이 → 타마라마 → 브론테 → 클로벨리 → 쿠지 해안 산책 (약 6km)"],["오후","쿠지 파빌리온에서 맥주와 피시앤칩스"],["저녁","버스로 복귀, 여유 있으면 천문대·다알링하버"],["이른 취침","내일 04:00 체크아웃"]],
+  times:[["08:00","노스시드니역 출발, 기차로 뮤지엄역"],["08:30","THEECA 브런치 → 옆 EEF Coffee에서 커피 테이크아웃 (달링허스트)"],["10:00","옥스퍼드 스트리트에서 333번 버스로 본다이 비치"],["10:30","본다이 → 타마라마 → 브론테 → 클로벨리 → 쿠지 해안 산책 (약 6km)"],["오후","쿠지 파빌리온에서 맥주와 피시앤칩스"],["19:30","시내 Bar Totti's 저녁 (예약 권장)"],["21:00","윈야드역에서 기차로 숙소, 내일 04:00 체크아웃이라 일찍 취침"]],
   legs:[["본다이 비치","쿠지 비치","도보 약 6km · 쉬지 않으면 2~3시간, 수영·사진·식사 포함 6~8시간","Bondi Icebergs Pool","Coogee Beach"]],
-  moves:[{t:"뷰 시드니 → 본다이 비치",rec:"대중교통 (일일 상한이 있어 여러 번 타도 부담 적음)",how:"노스시드니역 → 시내 → T4 본다이 정션행 기차 → 333번 버스로 본다이 비치. 약 50분",cost:"월요일 1인 하루 최대 A$19.30",o:VIEW_SYD,d:"Bondi Beach"},
- {t:"쿠지 비치 → 숙소",rec:"피곤하면 우버, 아니면 버스",how:"버스로 시내까지 간 뒤 기차로 노스시드니. 본다이로 돌아갈 거면 350번 → 379번",cost:"오늘 일일 상한에 포함",o:"Coogee Beach",d:VIEW_SYD}],
-  eat:[["Blackwood Bondi","본다이 비치에서 걸어서 10분, 인기 브런치. 주말엔 웨이팅 (14일은 월요일)","Blackwood Bondi, 87 Glenayr Ave, Bondi Beach"],
+  moves:[{t:"뷰 시드니 → 달링허스트 (THEECA)",rec:"기차 + 도보",how:"노스시드니역 → 뮤지엄역 하차, 옥스퍼드 스트리트 쪽으로 걸어서 약 10분",cost:"월요일 1인 하루 최대 A$19.30",o:VIEW_SYD,d:"THEECA 1 Burton St Darlinghurst"},
+ {t:"달링허스트 → 본다이 비치",rec:"333번 버스 (환승 없이 한 번)",how:"옥스퍼드 스트리트 정류장에서 333번을 타면 본다이 비치까지 약 30분",cost:"오늘 일일 상한에 포함",o:"52 Oxford St Darlinghurst",d:"Bondi Beach"},
+ {t:"쿠지 비치 → Bar Totti's (시내)",rec:"버스 또는 우버",how:"쿠지에서 시내행 버스(약 40분). 피곤하면 우버",cost:"오늘 일일 상한에 포함",o:"Coogee Beach",d:"Bar Totti's 330 George St Sydney"},
+ {t:"Bar Totti's → 숙소",rec:"기차 한 정거장",how:"걸어서 윈야드역 → 노스시드니역, 약 10분",cost:"오늘 일일 상한에 포함",o:"Wynyard Station Sydney",d:VIEW_SYD}],
+  eat:[["THEECA","1 Burton St, 달링허스트. 낮엔 브런치 카페(평일 07:30~15:00), 밤엔 와인 바. 꽃과 촛불로 꾸민 테이블로 유명해요","THEECA 1 Burton St Darlinghurst"],
+       ["EEF Coffee","52 Oxford St, THEECA 바로 옆. 브런치 후 커피 테이크아웃 코스로 많이 가요","EEF Coffee 52 Oxford St Darlinghurst"],
+       ["Bar Totti's","330 George St, 시내. 화덕 빵과 이탈리안으로 유명. 인기 많아 예약 권장. 윈야드역 근처라 숙소 가기 편해요","Bar Totti's 330 George St Sydney"],
+       ["Blackwood Bondi","(대안) THEECA 대신 본다이에서 브런치를 먹을 경우. 해변에서 걸어서 10분","Blackwood Bondi, 87 Glenayr Ave, Bondi Beach"],
        ["Bare Naked Bowls","블랙우드에서 해변 내려가는 길의 아사이볼","Bare Naked Bowls Bondi Beach"],
        ["Coogee Pavilion","산책 끝나고 맥주와 피시앤칩스로 마무리","Coogee Pavilion"]],
   todo:[["1. 본다이 아이스버그 풀","바닷물 수영장. 성인 A$10, 수건·라커 각 A$5. 메인 풀은 깊고 차가워서 초보는 옆 낮은 풀. 목요일은 청소로 휴장할 수 있음","Bondi Icebergs Pool"],
@@ -282,7 +287,7 @@ const DAYS = [
   times:[["04:00","체크아웃, 예약한 택시·우버로 공항"],["04:30","시드니 공항 도착"],["06:30","시드니 → 퀸즈타운"],["11:10","퀸즈타운 도착 예정 (예약서 기준, NZ 시각)"],["12:00","maui 퀸즈타운 지점에서 캠핑카 수령 (지점 영업 08:00–16:30)"],["수령 직후","장비 점검 + 더캠퍼밴 현지 서포트 카톡 등록"],["14:30","장보기 후 테아나우로 이동"],["17:00~20:00","캠핑장 도착, 바로 전원 연결해 충전 시작"]],
   legs:[["퀸즈타운 공항","maui 퀸즈타운 지점","공항 근처 프랭크턴 · 차로 몇 분","Queenstown Airport",MAUI_ZQN],
         ["maui 퀸즈타운 지점","테아나우","약 170km · 2시간",MAUI_ZQN,"Te Anau Lakeview Holiday Park"]],
-  shop:[["Pak'nSave Queenstown","302 Hawthorne Drive, maui 지점 근처. 가장 저렴하고 빵 코너가 좋아요. 첫 큰 장보기는 여기서","Pak'nSave Queenstown 302 Hawthorne Drive"],["New World Wakatipu","리마커블스 파크. 품질 좋은 대형 마트","New World Wakatipu Remarkables Park"],["FreshChoice · Four Square Te Anau","테아나우 시내(30 Town Centre). 빠진 것 보충용","FreshChoice Te Anau"]],
+  shop:[["Pak'nSave Queenstown","302 Hawthorne Drive, maui 지점 근처. 가장 저렴하고 빵 코너가 좋아요. 첫 큰 장보기는 여기서","Pak'nSave Queenstown 302 Hawthorne Drive"],["New World Wakatipu","리마커블스 파크. 품질 좋은 대형 마트","New World Wakatipu Remarkables Park"],["옷 · Queenstown Central","Kmart(저렴한 플리스·비니·장갑), Kathmandu, Macpac. Pak'nSave 바로 옆이라 장볼 때 같이","Queenstown Central Shopping Centre Frankton"],["옷 · Five Mile","The Warehouse(저렴한 기본 옷), Rebel Sport","Five Mile Shopping Centre Frankton"],["FreshChoice · Four Square Te Anau","테아나우 시내(30 Town Centre). 빠진 것 보충용","FreshChoice Te Anau"]],
   meals:[["점심","Pak'nSave 베이커리 롤이나 샌드위치로 간단히"],["저녁","첫날은 피곤하니 캠핑장에서 스테이크·샐러드 같은 간단한 요리, 또는 Redcliff 외식"],["장보기","15~17일 아침 3번, 점심 2~3번, 저녁 1~2번 분량. 17일엔 와나카에서 다시 장봐요"]],
   moves:[{t:"뷰 시드니 → 시드니 공항(T1)",rec:"04:00 출발이라 택시·우버 필수",how:"전날 밤 우버 예약(Reserve)이나 호텔 프런트에 택시 예약. 새벽엔 약 25분",cost:"하버 터널·브리지 통행료 포함, 앱에서 확인",o:VIEW_SYD,d:SYD_T1},
  {t:"퀸즈타운 공항 → maui 지점",rec:"maui 무료 셔틀",how:"도착 후 maui 셔틀 승차 위치를 확인하거나 0800 688 558로 전화. 셔틀이 없으면 택시·우버로 몇 분",cost:"셔틀 무료",o:"Queenstown Airport",d:"9 Purple Ash Avenue, Frankton, Queenstown"}],
@@ -290,18 +295,18 @@ const DAYS = [
        ["Redcliff Cafe","테아나우 대표 저녁 식당. 사슴고기·양고기, 예약 권장","Redcliff Cafe Te Anau"],
        ["Sandfly Cafe","아침 커피와 브런치","Sandfly Cafe Te Anau"]],
   todo:[["maui 퀸즈타운 지점","9 Purple Ash Avenue, Frankton. 여권·운전면허(영문 번역 또는 국제면허)·신용카드·예약 서류 지참",MAUI_ZQN],
-        ["수령 때 장비 점검","파워 코드, 오수 호스, 청수 호스와 어댑터, 화장실 케미컬, 테이블·의자 수량, 전기 히터. 문제가 있으면 지점을 떠나기 전에 해결",null],
+        ["수령 때 장비 점검","파워 코드, 오수 호스, 청수 호스와 어댑터, 화장실 케미컬, 테이블·의자 수량, 전기 히터. 직원에게 가스 밸브 열고 닫는 방향, 오수 레버 방향, 연료 주입구 위치도 물어보세요. 문제가 있으면 지점을 떠나기 전에 해결",null],
         ["현지 서포트 카톡 등록","더캠퍼밴 안내 PDF의 카톡 ID를 친구 추가하고 바우처 사진, 차량 전면 사진(번호판 보이게), 휴대폰 번호 보내기",null],
         ["퀸즈타운 장보기","캠핑 첫 장보기는 지점 근처 프랭크턴 대형마트에서","supermarket Frankton Queenstown"],
         ["테아나우 반딧불 동굴","호수 크루즈 + 동굴 투어, 저녁 시간대","Te Anau Glowworm Caves"]],
-  tips:[["warn","<b>오늘 밤 하우스 배터리 완충:</b> 차는 배터리가 덜 찬 상태로 나와요. 첫날은 전원 사이트에서 14시간 이상 충전하라는 게 더캠퍼밴 안내예요. 테아나우 예약이 전원(파워) 사이트인지 확인하세요."],["warn","<b>비행기가 늦어 16:30 전에 지점 도착이 어려우면</b> 노쇼로 예약이 취소될 수 있어요. 바로 maui나 더캠퍼밴 현지 서포트에 연락하세요."],["warn","<b>수령할 때</b> 차량 상태 보고서에 기존 흠집을 빠짐없이 적고 사진을 찍어 두세요. 적혀 있지 않은 흠집은 반납 때 우리 책임이 됩니다."],["warn","<b>캠핑카 제한속도는 90km/h</b>예요(운전 서약). 좌측 통행이고 첫날은 장시간 비행 후 운전이니 교대로 운전하세요."],["warn","<b>뉴질랜드 입국 시</b> 음식은 모두 신고하세요. 시드니에서 산 과일·채소·고기는 가져가지 말고, 장은 뉴질랜드에서 보세요."],["","뉴질랜드는 시드니보다 2시간, 한국보다 4시간 빠릅니다."]]
+  tips:[["warn","<b>출발 전 위쪽 선반과 바깥 수납함을 모두 닫았는지</b> 확인하세요. 열린 채 달리면 물건이 쏟아져요."],["warn","<b>오늘 밤 하우스 배터리 완충:</b> 차는 배터리가 덜 찬 상태로 나와요. 첫날은 전원 사이트에서 14시간 이상 충전하라는 게 더캠퍼밴 안내예요. 테아나우 예약이 전원(파워) 사이트인지 확인하세요."],["warn","<b>비행기가 늦어 16:30 전에 지점 도착이 어려우면</b> 노쇼로 예약이 취소될 수 있어요. 바로 maui나 더캠퍼밴 현지 서포트에 연락하세요."],["warn","<b>수령할 때</b> 차량 상태 보고서에 기존 흠집을 빠짐없이 적고 사진을 찍어 두세요. 적혀 있지 않은 흠집은 반납 때 우리 책임이 됩니다."],["warn","<b>캠핑카 제한속도는 90km/h</b>예요(운전 서약). 좌측 통행이고 첫날은 장시간 비행 후 운전이니 교대로 운전하세요."],["warn","<b>뉴질랜드 입국 시</b> 음식은 모두 신고하세요. 시드니에서 산 과일·채소·고기는 가져가지 말고, 장은 뉴질랜드에서 보세요."],["","뉴질랜드는 시드니보다 2시간, 한국보다 4시간 빠릅니다."]]
  },
  {date:"2026-12-16", c:"nz", place:"퀸즈타운", camper:true, title:"피오르드랜드 → 퀸즈타운",
   stay:{kind:"park", name:"퀸즈타운 레이크뷰 홀리데이 파크", meta:"1박 · NZ$70.31", q:"Queenstown Lakeview Holiday Park"},
   times:[["오전","(선택) 밀포드 사운드 다녀오기"],["오후","퀸즈타운으로 이동"],["저녁","스카이라인 곤돌라·시내"]],
   legs:[["테아나우","퀸즈타운","약 170km · 2시간","Te Anau","Queenstown Lakeview Holiday Park"],
         ["(선택) 테아나우","밀포드 사운드","편도 약 120km · 2시간","Te Anau","Milford Sound"]],
-  shop:[["FreshChoice Te Anau","출발 전 아침거리·점심 도시락 보충","FreshChoice Te Anau"],["FreshChoice Queenstown","퀸즈타운 시내 작은 마트","FreshChoice Queenstown"]],
+  shop:[["FreshChoice Te Anau","출발 전 아침거리·점심 도시락 보충","FreshChoice Te Anau"],["FreshChoice Queenstown","퀸즈타운 시내 작은 마트","FreshChoice Queenstown"],["옷 · 퀸즈타운 시내","Kathmandu, Macpac, Icebreaker(메리노 울), Outside Sports(고급 브랜드, 비싼 편)","O'Connells Queenstown"]],
   meals:[["아침","캠핑카에서 시리얼·요거트·토스트"],["점심","샌드위치 싸 가기. 밀포드에 가면 먹을 곳이 거의 없어서 필수"],["저녁","Fergburger 외식"]],
   eat:[["Fergburger","퀸즈타운 대표 버거. 줄이 길면 전화 주문","Fergburger Queenstown"],
        ["Bespoke Kitchen","곤돌라 근처 브런치 카페","Bespoke Kitchen Queenstown"]],
@@ -313,7 +318,7 @@ const DAYS = [
   stay:{kind:"park", name:"Hampshire Holiday Parks – Glendhu Bay", meta:"1박 · NZ$72 · 호숫가", q:"Glendhu Bay Holiday Park Wanaka"},
   times:[["오전","퀸즈타운 출발, 애로우타운 들르기"],["점심","크롬웰 경유 (과일 가게·호숫가)"],["오후","와나카 시내"],["저녁","글렌두 베이 호숫가 노을"]],
   legs:[["퀸즈타운","글렌두 베이","약 125km · 1시간 45분 (크롬웰 경유)","Queenstown Lakeview Holiday Park","Glendhu Bay Holiday Park Wanaka","Cromwell, New Zealand"]],
-  shop:[["New World Cromwell","2 Murray Tce. 크롬웰 경유 때 들르기 좋아요","New World Cromwell"],["New World Wanaka","20 Dunmore St. 와나카 시내 대형 마트. 18~19일 장보기는 여기서","New World Wanaka 20 Dunmore Street"],["Four Square Wānaka","70 Ardmore St. 작은 보충용","Four Square Wanaka 70 Ardmore Street"]],
+  shop:[["New World Cromwell","2 Murray Tce. 크롬웰 경유 때 들르기 좋아요","New World Cromwell"],["New World Wanaka","20 Dunmore St. 와나카 시내 대형 마트. 18~19일 장보기는 여기서","New World Wanaka 20 Dunmore Street"],["Four Square Wānaka","70 Ardmore St. 작은 보충용","Four Square Wanaka 70 Ardmore Street"],["옷 · The Warehouse Wanaka","Three Parks. 저렴한 기본 옷과 캠핑 소품","The Warehouse Wanaka Three Parks"],["옷 · Macpac Wanaka","방수 재킷, 플리스","Macpac Wanaka"]],
   meals:[["점심","크롬웰 과일 가게나 베이커리"],["저녁","와나카 외식 (Kika, Big Fig 등)"],["장보기","18일 BBQ 저녁, 19일 노지 저녁, 아침·점심 이틀치. 하웨아·마운트 쿡엔 큰 마트가 없어요"]],
   eat:[["Big Fig","중동풍 슬로우푸드, 빠르게 먹기 좋음","Big Fig Wanaka"],
        ["Federal Diner","골목 안 현지인 브런치·저녁","Federal Diner Wanaka"],
@@ -340,7 +345,7 @@ const DAYS = [
   times:[["07:00","하웨아 출발"],["10:00","후커 밸리 트랙 (왕복 약 3시간)"],["오후","트위젤 연어 농장 점심"],["저녁","푸카키 노지 도착, 자리 확보"]],
   legs:[["하웨아","아오라키 마운트 쿡 빌리지","약 210km · 2시간 30분","Lake Hawea Holiday Park","Hooker Valley Track car park"],
         ["마운트 쿡","푸카키 노지","약 60km · 45분","Aoraki Mount Cook Village","Lake Pukaki Overnight Campervan Parking"]],
-  shop:[["Four Square Twizel","20 Market Place, 07:00~19:00. 노지 전 마지막 보충","Four Square Twizel 20 Market Place"],["Four Square Mackenzie","27 Market Place, 트위젤","Four Square Mackenzie Twizel"]],
+  shop:[["Four Square Twizel","20 Market Place, 07:00~19:00. 노지 전 마지막 보충","Four Square Twizel 20 Market Place"],["Four Square Mackenzie","27 Market Place, 트위젤","Four Square Mackenzie Twizel"],["옷 · Southern Alps Outdoors","트위젤 아웃도어 가게. 후커 밸리 전 바람막이·장갑이 급할 때","Southern Alps Outdoors Twizel"]],
   meals:[["아침","일찍 출발하니 빵·바나나로 간단히"],["점심","High Country Salmon 연어"],["저녁","노지라 전자레인지가 안 돼요. 가스레인지로 라면, 파스타, 연어·고기 굽기"]],
   eat:[["High Country Salmon","트위젤 근처 연어 농장 카페, 연어회·연어 요리","High Country Salmon Twizel"],
        ["Old Mountaineers Cafe","마운트 쿡 빌리지 안 식당","Old Mountaineers Cafe Mount Cook"]],
@@ -380,7 +385,7 @@ const DAYS = [
   stay:{kind:"wild", name:"티마루 노지 (예정) – 캐롤라인 베이", meta:"1박 · 셀프 컨테인드 전용 · 유료 야간주차", q:"Caroline Bay Overnight Campervan Parking Timaru"},
   times:[["오전","테카포 출발, 페얼리 베이커리"],["오후","티마루 도착, 캐롤라인 베이"],["16:00 이후","노지 입장"]],
   legs:[["테카포","티마루","약 105km · 1시간 20분 (페얼리 경유)","Lakes Edge Holiday Park Tekapo","Caroline Bay Timaru"]],
-  shop:[["Four Square Fairlie","가는 길 페얼리 시내","Four Square Fairlie"],["Pak'nSave Timaru","마지막 장보기. 22일 저녁과 23일 아침·점심 분량만","Pak'nSave Timaru"],["New World Timaru","티마루 대형 마트","New World Timaru"]],
+  shop:[["Four Square Fairlie","가는 길 페얼리 시내","Four Square Fairlie"],["Pak'nSave Timaru","마지막 장보기. 22일 저녁과 23일 아침·점심 분량만","Pak'nSave Timaru"],["New World Timaru","티마루 대형 마트","New World Timaru"],["옷 · 티마루 시내","Kathmandu, Macpac, Farmers 백화점","Stafford Street Timaru"]],
   meals:[["점심","Fairlie Bakehouse 파이"],["저녁","노지라 간단한 가스레인지 요리, 또는 캐롤라인 베이 근처 피시앤칩스"],["장보기","24일 반납 후 호주로 음식을 가져갈 수 없으니 남지 않게 조금만"]],
   eat:[["Fairlie Bakehouse","가는 길의 유명 파이 빵집","Fairlie Bakehouse"]],
   todo:[["캐롤라인 베이","티마루 대표 해변 공원","Caroline Bay Timaru"]],
@@ -407,7 +412,7 @@ const DAYS = [
   meals:[["아침","남은 재료 다 먹기"],["정리","남은 음식은 호주 반입 불가라 버리거나, 캠핑장 공용 나눔 선반이 있으면 두고 오기"]],
   moves:[{t:"maui 지점 → 크라이스트처치 공항",rec:"maui 무료 셔틀",how:"반납할 때 다음 셔틀 시간을 꼭 물어보세요. 지점이 공항에서 약 2.5km 떨어져 있어요",cost:"무료",o:"159 Orchard Road, Harewood, Christchurch",d:"Christchurch Airport"},
  {t:"시드니 공항(T1) → 맨트라 온 켄트",rec:"T8 기차 한 번이면 가서 대중교통 추천",how:"T8 공항선 → 타운홀역 또는 윈야드역 하차, 걸어서 5~10분. 약 25분",cost:"1인당 기차 요금 + 공항역 이용료 A$18.61",o:SYD_T1,d:MANTRA}],
-  eat:[["Mamak (마막)","차이나타운 입구 말레이시아 로띠 맛집, 숙소에서 걸어갈 거리. 예약 안 받고 줄 서지만 빨리 빠짐. 로띠 짜나이·사테·아얌 고렝, 디저트로 로띠 티수. 저녁 영업 22:00까지(목요일 기준)라 늦은 도착 날 저녁으로 좋아요. 크리스마스이브 영업시간은 확인","Mamak Haymarket 15 Goulburn Street"],["마틴 플레이스 크리스마스 마켓","24일이 올해 마지막 날, 11:00~21:15. 도착이 빠르면 들러볼 만해요. 숙소에서 걸어갈 거리","Martin Place Sydney"],["Woolworths Sydney Town Hall","도착 후 영업 중이면 납작복숭아 찾아보기. 크리스마스 당일은 휴무라 늦은 도착이면 영업시간 먼저 확인","Woolworths Town Hall Sydney"]],
+  eat:[["Restaurant Hubert","15 Bligh St, 시내. 지하의 클래식 프렌치 레스토랑으로 늦게까지 영업. 도착 후 늦은 저녁 후보 (크리스마스이브는 예약·영업시간 확인)","Restaurant Hubert 15 Bligh St Sydney"],["Mamak (마막)","차이나타운 입구 말레이시아 로띠 맛집, 숙소에서 걸어갈 거리. 예약 안 받고 줄 서지만 빨리 빠짐. 로띠 짜나이·사테·아얌 고렝, 디저트로 로띠 티수. 저녁 영업 22:00까지(목요일 기준)라 늦은 도착 날 저녁으로 좋아요. 크리스마스이브 영업시간은 확인","Mamak Haymarket 15 Goulburn Street"],["마틴 플레이스 크리스마스 마켓","24일이 올해 마지막 날, 11:00~21:15. 도착이 빠르면 들러볼 만해요. 숙소에서 걸어갈 거리","Martin Place Sydney"],["Woolworths Sydney Town Hall","도착 후 영업 중이면 납작복숭아 찾아보기. 크리스마스 당일은 휴무라 늦은 도착이면 영업시간 먼저 확인","Woolworths Town Hall Sydney"]],
   todo:[["maui 크라이스트처치 공항 지점","159 Orchard Road, Harewood. 반납 후 공항 터미널까지 가는 방법을 지점에 확인",MAUI_CHC],
         ["반납 전 할 일","연료를 수령 때만큼 채우기(부족분 리터당 NZ$5), 쓰레기 봉투에 담기, 차량 사진 찍기. 오수·청소는 Drop and Go 팩 포함",null]],
   tips:[["warn","<b>16:30이 반납 마감이자 지점 영업 종료</b>입니다. 늦으면 NZ$150 연체료와 추가 요금이 붙고, 지점이 닫힌 뒤엔 다음 영업 시간에 반납한 것으로 처리돼요. 25일은 전 지점 휴무라 더 불리합니다. 비행기가 18:00이니 15:00 전 반납을 목표로 하세요."],
@@ -415,24 +420,32 @@ const DAYS = [
  },
  {date:"2026-12-25", c:"au", place:"시드니", title:"시드니의 크리스마스",
   stay:{kind:"hotel", name:"맨트라 온 켄트", meta:"2박째", q:MANTRA},
-  times:[["낮","해변 또는 하버 산책"],["저녁","크리스마스 저녁 (예약 권장)"]],
+  times:[["오전","오페라하우스 · 서큘러 키 · 로툰다 전망대"],["점심 전","뉴사우스웨일스 주립 도서관 (공휴일 휴관 가능, 외관만이라도)"],["오후","시드니 대학교 아치 → 캄포스 커피 뉴타운 (영업 확인)"],["저녁","마틴 플레이스 트리 쇼 · 크리스마스 저녁 (예약)"]],
   legs:[],
-  moves:[{t:"시내 이동",rec:"걷기 + 대중교통",how:"공휴일이라 기차·버스가 휴일 시간표로 운행해요. 마틴 플레이스, 서큘러 키는 숙소에서 걸어서 갈 수 있어요",cost:"공휴일 1인 하루 최대 A$9.65",o:MANTRA,d:"Circular Quay"}],
-  eat:[],
+  moves:[{t:"시내 이동",rec:"걷기 + 대중교통",how:"공휴일이라 기차·버스가 휴일 시간표로 운행해요. 마틴 플레이스, 서큘러 키, 주립 도서관은 숙소에서 걸어서 갈 수 있어요",cost:"공휴일 1인 하루 최대 A$9.65",o:MANTRA,d:"Circular Quay"},
+ {t:"시내 → 시드니 대학교 · 뉴타운",rec:"버스 또는 우버",how:"센트럴역 근처에서 시티 로드 방면 버스(약 15분). 대학교 쿼드랭글을 보고 걸어서 캄포스 커피(미센든 로드)로",cost:"공휴일 상한에 포함",o:MANTRA,d:"University of Sydney Quadrangle"}],
+  eat:[["Campos Coffee Newtown","193 Missenden Rd. 시드니 대표 로스터리 본점 격. 시드니 대학교 바로 옆. 크리스마스 당일 영업 여부 확인","Campos Coffee 193 Missenden Rd Newtown"],
+       ["Restaurant Hubert","15 Bligh St. 크리스마스 저녁 후보. 당일 영업·특별 메뉴 여부를 확인하고 미리 예약","Restaurant Hubert 15 Bligh St Sydney"]],
   todo:[["다알링하버 크리스마스 트리","12/26까지 운영","Cockle Bay Darling Harbour"],
-        ["오페라하우스 · 서큘러 키","하버 산책. 서큘러 키 난간에서 찍는 오페라하우스 뷰가 사진 명소","Circular Quay"],
+        ["시드니 오페라 하우스","베넬롱 포인트. 계단과 하버 쪽 산책로는 언제든 갈 수 있어요. 서큘러 키 난간에서 찍는 뷰가 사진 명소","Sydney Opera House"],
+        ["뉴사우스웨일스 주립 도서관","미첼 도서관 열람실이 아름다워요(1 Shakespeare Pl). 크리스마스 당일은 휴관일 가능성이 높아 운영 여부 확인. 닫혀 있으면 외관만","State Library of New South Wales"],
         ["마틴 플레이스 크리스마스 트리","NSW에서 가장 큰 트리. 매일 저녁 빛과 음악 쇼(1월 5일까지). 숙소에서 걸어갈 거리","Martin Place Christmas Tree"],
         ["시드니 대학교 아치","쿼드랭글 아치 사진 명소. 자카란다는 10월 중순~11월 초라 이번엔 꽃은 없어요","University of Sydney Quadrangle"],
         ["로툰다 전망대","오페라하우스·하버브리지 사진 명소. 가는 법: MCA 옆 크루즈 터미널(Overseas Passenger Terminal) 입구 쪽으로 쭉 걸어가 엘리베이터로 4층 → 밖으로 나와 원형 탑 계단을 올라가면 도착. 구글맵은 근처까지만 안내해줘요","Rotunda Observation Deck Overseas Passenger Terminal"]],
-  tips:[["warn","<b>크리스마스 당일</b>은 대부분의 상점이 닫고 대중교통도 휴일 시간표입니다. 식사는 미리 예약하거나 24일에 사 두세요."]]
+  tips:[["warn","<b>크리스마스 당일</b>은 대부분의 상점·카페가 닫고 대중교통도 휴일 시간표입니다. 오늘 넣은 도서관, 캄포스 커피, Hubert는 모두 영업 여부를 미리 확인하세요. 닫는 곳은 26일이나 27일 아침으로 옮기면 돼요."]]
  },
  {date:"2026-12-26", c:"au", place:"시드니", title:"박싱데이, 시드니–호바트 요트 레이스",
   stay:{kind:"hotel", name:"맨트라 온 켄트", meta:"3박째", q:MANTRA},
-  times:[["10:00","더 록스 마켓 (서큘러 키 옆)"],["11:00","왓슨스 베이·닐슨 파크 쪽으로 이동 (페리·버스는 공휴일 시간표)"],["12:00 전","관람 장소 자리 잡기"],["13:00","시드니–호바트 요트 레이스 출발"],["오후","시내 복귀, 패디스 마켓·박싱데이 쇼핑"],["저녁","The Oaks (뉴트럴 베이) 또는 마틴 플레이스 트리 쇼"]],
+  times:[["08:30","Single O 서리힐스에서 커피·아침"],["10:00","더 록스 마켓 (서큘러 키 옆)"],["11:00","왓슨스 베이·닐슨 파크 쪽으로 이동 (페리·버스는 공휴일 시간표)"],["12:00 전","관람 장소 자리 잡기"],["13:00","시드니–호바트 요트 레이스 출발"],["오후","돌아오는 길에 포츠 포인트 PIÑA → 시내 패디스 마켓·박싱데이 쇼핑"],["저녁","The Oaks (뉴트럴 베이) 또는 마틴 플레이스 트리 쇼"]],
   legs:[],
-  moves:[{t:"서큘러 키 → 닐슨 파크·왓슨스 베이",rec:"페리 또는 버스, 일찍 출발",how:"서큘러 키에서 왓슨스 베이행 페리, 또는 버스. 레이스 날이라 붐비니 11시 전 출발",cost:"토요일 1인 하루 최대 A$9.65",o:"Circular Quay",d:"Nielsen Park Vaucluse"},
+  moves:[{t:"맨트라 온 켄트 → Single O 서리힐스",rec:"도보 또는 기차",how:"센트럴역 방면으로 걸어서 약 20분, 또는 타운홀역 → 센트럴역 후 도보 10분",cost:"토요일 1인 하루 최대 A$9.65",o:MANTRA,d:"Single O Surry Hills 60 Reservoir St"},
+ {t:"Single O → 더 록스",rec:"기차",how:"센트럴역 → 서큘러 키역, 약 10분",cost:"오늘 상한에 포함",o:"Central Station Sydney",d:"The Rocks Markets"},
+ {t:"서큘러 키 → 닐슨 파크·왓슨스 베이",rec:"페리 또는 버스, 일찍 출발",how:"서큘러 키에서 왓슨스 베이행 페리, 또는 버스. 레이스 날이라 붐비니 11시 전 출발",cost:"토요일 1인 하루 최대 A$9.65",o:"Circular Quay",d:"Nielsen Park Vaucluse"},
+ {t:"왓슨스 베이 → 포츠 포인트 (PIÑA)",rec:"버스",how:"시내행 버스를 타고 킹스크로스·포츠 포인트 근처에서 하차. 실시간 버튼으로 노선 확인",cost:"오늘 상한에 포함",o:"Watsons Bay",d:"PINA 29 Orwell St Potts Point"},
  {t:"시내 → The Oaks (뉴트럴 베이)",rec:"우버 약 15분, 또는 윈야드에서 버스",how:"하버브리지 건너 밀리터리 로드. 돌아올 때도 우버가 편해요",cost:"앱에서 확인",o:MANTRA,d:"The Oaks Hotel Neutral Bay"}],
-  eat:[["Woolworths Sydney Town Hall","납작복숭아(Flat Peach) 찾아보기. 숙소에서 걸어갈 거리. 입고는 매장마다 달라서 없을 수도 있어요","Woolworths Town Hall Sydney"],
+  eat:[["Single O Surry Hills","60-64 Reservoir St. 시드니 스페셜티 커피 대표 카페. 센트럴역에서 걸어서 10분. 박싱데이 영업시간 확인","Single O Surry Hills 60 Reservoir St"],
+       ["PIÑA","Shop 4/29 Orwell St, 포츠 포인트. 왓슨스 베이에서 시내로 돌아오는 길(킹스크로스 근처)에 들르기 좋아요. 박싱데이 영업 확인","PINA 29 Orwell St Potts Point"],
+       ["Woolworths Sydney Town Hall","납작복숭아(Flat Peach) 찾아보기. 숙소에서 걸어갈 거리. 입고는 매장마다 달라서 없을 수도 있어요","Woolworths Town Hall Sydney"],
        ["Betty's Burgers","호주산 앵거스 비프 수제버거와 어니언링. 구글 평점 4.5, 1인 A$20~40","Betty's Burgers Sydney"],
        ["The Brothers cafe","폭신한 수플레 팬케이크, 흑임자 팬케이크 추천. 평점 4.2","The Brothers cafe Sydney"],
        ["Yo-Chi","원하는 맛과 양을 담는 프로즌 요거트, 담기 전 시식 가능. 평점 4.7","Yo-Chi Sydney"],
@@ -448,10 +461,10 @@ const DAYS = [
  },
  {date:"2026-12-27", c:"au", place:"시드니 → 인천", title:"집으로",
   stay:null,
-  times:[["07:30","호텔 체크아웃 (권장)"],["10:20","시드니 출발"],["19:00","인천공항 2터미널 도착"],["입국 후","5번 출구 → 신호등 건너 왼쪽 '영종도' 택시 승강장 → 더예스클라우드"],["23:00까지","출차 (주차 예약 종료)"]],
+  times:[["06:45","Macchiato Pronto에서 아침 (영업 시작 시간 확인)"],["07:30","호텔 체크아웃 (권장)"],["10:20","시드니 출발"],["19:00","인천공항 2터미널 도착"],["입국 후","5번 출구 → 신호등 건너 왼쪽 '영종도' 택시 승강장 → 더예스클라우드"],["23:00까지","출차 (주차 예약 종료)"]],
   legs:[["인천공항 2터미널","네오파킹 더예스클라우드","택시 약 15~20분","Incheon International Airport Terminal 2",NEO_PARK]],
   moves:[{t:"맨트라 온 켄트 → 시드니 공항(T1)",rec:"T8 기차 추천, 짐이 많으면 우버",how:"타운홀역 또는 윈야드역에서 T8 공항선, 약 20분. 07:30 출발",cost:"일요일 상한 A$9.65 + 공항역 이용료 A$18.61 (1인)",o:MANTRA,d:SYD_T1}],
-  eat:[],
+  eat:[["Macchiato Pronto","630 George St, 타운홀역 근처. 공항 가는 길(타운홀역 T8)에 있어서 마지막 아침으로 좋아요. 일요일 이른 아침 영업 여부 확인, 안 열면 공항에서","Macchiato Pronto 630 George St Sydney"]],
   todo:[],
   tips:[["","국제선은 2~3시간 전 공항 도착을 권장합니다."],["warn","<b>비행기가 늦어 27일 23:00을 넘기면</b> 네오파킹 카카오톡 채널에서 상담원 연결로 연장을 요청하세요."],["","장시간 비행 후 운전이니 덜 피곤한 사람이 운전하고, 졸리면 쉬었다 출발하세요."]]
  }
@@ -465,7 +478,7 @@ const SHOPLIST = [
  {id:"g5",t:"양갈비, 소고기 스테이크, 소시지 (BBQ)",s:"저녁"},
  {id:"g6",t:"연어, 초록입홍합 (뉴질랜드 특산)",s:"저녁"},
  {id:"g7",t:"파스타·소스, 라면, 즉석밥 (노지용)",s:"저녁"},
- {id:"g8",t:"소금·후추·식용유 소포장 (캠핑카 키트에 있는지 먼저 확인)",s:"양념"},
+ {id:"g8",t:"소금·후추·식용유 소포장 (조리도구·식기는 캠핑카에 다 있음)",s:"양념"},
  {id:"g9",t:"맥주, 센트럴 오타고 피노누아 와인",s:"음료"},
  {id:"g10",t:"Whittaker's 초콜릿, 과자, 마누카꿀",s:"간식"},
  {id:"g11",t:"키친타월, 지퍼백, 호일, 설거지 세제·수세미, 쓰레기봉투",s:"생활"}
@@ -619,6 +632,93 @@ async function loadWx(date){
     const b2=document.getElementById("wx"); if (b2 && b2.dataset.date===date) paintWx(b2, w, info);
   } catch(e){}
 }
+
+
+/* ---------- 둘이 같이 쓰기: 구글 시트(Apps Script) 동기화 ---------- */
+let stamps = {}, pendingKeys = {};
+try { stamps = JSON.parse(localStorage.getItem("honeymoon-ts")||"{}"); pendingKeys = JSON.parse(localStorage.getItem("honeymoon-pending")||"{}"); } catch(e){}
+let syncCfg = null;
+try { syncCfg = JSON.parse(localStorage.getItem("honeymoon-sync")||"null"); } catch(e){}
+let syncInfo = {last:null, err:null, busy:false};
+function saveMeta(){ try { localStorage.setItem("honeymoon-ts", JSON.stringify(stamps)); localStorage.setItem("honeymoon-pending", JSON.stringify(pendingKeys)); } catch(e){} }
+function setVal(group, key, val){
+  if (val===false || val==="" || val==null) delete state[group][key]; else state[group][key]=val;
+  const k = group+"."+key; stamps[k]=Date.now(); pendingKeys[k]=1; saveMeta(); persist(); scheduleSync();
+}
+let syncTimer=null;
+function scheduleSync(){ if (!syncCfg) return; clearTimeout(syncTimer); syncTimer=setTimeout(syncNow, 1500); }
+function applyRemote(data){
+  let changed=false;
+  Object.keys(data||{}).forEach(k=>{
+    const r=data[k]; if (!r || typeof r.t!=="number") return;
+    if (pendingKeys[k] && (stamps[k]||0) > r.t) return;
+    if ((stamps[k]||0) > r.t) return;
+    const i=k.indexOf("."), g=k.slice(0,i), key=k.slice(i+1);
+    if (!state[g]) return;
+    const cur = state[g][key];
+    const nv = (r.v===false||r.v===""||r.v==null) ? undefined : r.v;
+    if (cur!==nv){ if (nv===undefined) delete state[g][key]; else state[g][key]=nv; changed=true; }
+    stamps[k]=r.t; delete pendingKeys[k];
+  });
+  saveMeta(); persist();
+  return changed;
+}
+async function syncNow(){
+  if (!syncCfg || syncInfo.busy || !navigator.onLine) { paintSync(); return; }
+  syncInfo.busy=true; paintSync();
+  try {
+    const keys=Object.keys(pendingKeys), changes={};
+    keys.forEach(k=>{ const i=k.indexOf("."), g=k.slice(0,i), key=k.slice(i+1); changes[k]={v: state[g] ? (state[g][key] ?? null) : null, t: stamps[k]||Date.now()}; });
+    let res;
+    if (keys.length) res = await fetch(syncCfg.u, {method:"POST", body: JSON.stringify({code: syncCfg.c, changes})});
+    else res = await fetch(syncCfg.u + (syncCfg.u.indexOf("?")>=0?"&":"?") + "code=" + encodeURIComponent(syncCfg.c));
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error||"server");
+    keys.forEach(k=>{ if (j.data && j.data[k] && j.data[k].t>=(stamps[k]||0)) delete pendingKeys[k]; });
+    const changed = applyRemote(j.data);
+    syncInfo.last = new Date(); syncInfo.err = null;
+    const typing = document.activeElement && document.activeElement.tagName==="TEXTAREA";
+    if (changed && !typing) render();
+  } catch(err){ syncInfo.err = "동기화 실패 (인터넷이나 공유 주소를 확인하세요)"; }
+  syncInfo.busy=false; paintSync();
+}
+function paintSync(){
+  const el=document.getElementById("syncstate"); if (!el) return;
+  if (!syncCfg){ el.textContent="연결 안 됨 · 체크와 메모가 이 폰에만 저장돼요"; return; }
+  const n=Object.keys(pendingKeys).length;
+  el.textContent = syncInfo.busy ? "동기화 중…" : syncInfo.err ? syncInfo.err : (syncInfo.last ? "연결됨 · "+syncInfo.last.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})+" 동기화" : "연결됨") + (n && !syncInfo.busy ? " · 보낼 변경 "+n+"개" : "");
+}
+function genCode(){ const a="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"; let s=""; const r=new Uint32Array(12); crypto.getRandomValues(r); r.forEach(x=>s+=a[x%a.length]); return s; }
+function connectSync(u, c){
+  syncCfg={u:u.trim(), c:c.trim()};
+  try { localStorage.setItem("honeymoon-sync", JSON.stringify(syncCfg)); } catch(e){}
+  // 이 폰에 이미 있던 체크·메모도 올리기 (서버에 같은 항목이 있으면 서버 값이 우선)
+  ["checks","visited","notes"].forEach(g=>Object.keys(state[g]).forEach(key=>{ const k=g+"."+key; if (!stamps[k]) stamps[k]=1; pendingKeys[k]=1; }));
+  saveMeta(); syncNow();
+}
+function joinCode(){ try { return "HM1:"+btoa(unescape(encodeURIComponent(JSON.stringify(syncCfg)))); } catch(e){ return ""; } }
+function syncSection(){
+  let s = '<section class="block"><h3>둘이 같이 쓰기</h3><div class="stay"><div class="meta" id="syncstate"></div>';
+  if (syncCfg){
+    s += '<div class="links"><button class="btn primary" data-sync="now">지금 동기화</button><button class="btn" data-sync="copy">연결 코드 복사</button><button class="btn" data-sync="off">연결 해제</button></div><div class="saved" id="syncmsg"></div><p class="sub" style="margin-top:6px">연결 코드를 카톡으로 보내면 상대방 폰도 같은 체크리스트·메모·다녀옴 표시를 함께 써요. 연결 코드는 비밀번호와 같으니 두 분만 갖고 계세요.</p>';
+  } else {
+    s += '<p class="sub" style="margin-top:10px"><b>받은 연결 코드가 있다면</b> 붙여넣고 연결하세요.</p><textarea id="joincode" style="min-height:60px" placeholder="HM1:로 시작하는 연결 코드"></textarea><div class="links"><button class="btn primary" data-sync="join">연결 코드로 연결</button></div>';
+    s += '<p class="sub" style="margin-top:14px"><b>처음 설정하는 사람만:</b> 구글 시트 Apps Script 웹 앱 주소(/exec로 끝남)를 붙여넣으세요.</p><textarea id="syncurl" style="min-height:60px" placeholder="https://script.google.com/macros/s/.../exec"></textarea><div class="links"><button class="btn" data-sync="setup">새로 연결하기</button></div><div class="saved" id="syncmsg"></div>';
+  }
+  return s + '</div></section>';
+}
+document.addEventListener("click", async e=>{
+  const b=e.target.closest("[data-sync]"); if (!b) return;
+  const act=b.dataset.sync, msg=()=>document.getElementById("syncmsg");
+  if (act==="now") syncNow();
+  if (act==="off"){ if (!confirm("연결을 끊을까요? 이 폰의 체크와 메모는 그대로 남아요.")) return; syncCfg=null; try{localStorage.removeItem("honeymoon-sync");}catch(err){} render(); }
+  if (act==="copy"){ const c=joinCode(); try { await navigator.clipboard.writeText(c); msg().textContent="복사했어요. 카톡에 붙여넣어 보내세요."; } catch(err){ prompt("이 코드를 복사해서 보내세요", c); } }
+  if (act==="setup"){ const u=(document.getElementById("syncurl").value||"").trim(); if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(u)){ msg().textContent="주소가 /exec로 끝나는 Apps Script 웹 앱 주소인지 확인하세요."; return; } connectSync(u, genCode()); render(); }
+  if (act==="join"){ const v=(document.getElementById("joincode").value||"").trim(); try { const o=JSON.parse(decodeURIComponent(escape(atob(v.replace(/^HM1:/,""))))); if (!o.u||!o.c) throw 0; connectSync(o.u,o.c); render(); } catch(err){ msg().textContent="연결 코드를 다시 확인하세요."; } }
+});
+document.addEventListener("visibilitychange", ()=>{ if (document.visibilityState==="visible") syncNow(); });
+window.addEventListener("online", ()=>syncNow());
+setInterval(()=>{ if (document.visibilityState==="visible") syncNow(); }, 30000);
 
 /* ---------- helpers ---------- */
 const WD = ["일","월","화","수","목","금","토"];
@@ -787,7 +887,7 @@ function checkView(){
   return h;
 }
 function infoView(){
-  return '<section class="block"><h3>예약 서류</h3><p class="prose">maui 예약 확인서, 렌트 약관, 운전 서약서를 이 폰에 저장해 두면 인터넷 없이도 열 수 있어요. 파일은 이 폰에만 저장되고 인터넷에 올라가지 않아요.</p><div id="docs"></div><label class="btn primary" style="margin-top:10px">파일 추가<input id="docfile" type="file" accept="application/pdf,image/*" multiple style="display:none"></label><div class="saved" id="docmsg"></div></section>'+
+  return syncSection()+'<section class="block"><h3>예약 서류</h3><p class="prose">maui 예약 확인서, 렌트 약관, 운전 서약서를 이 폰에 저장해 두면 인터넷 없이도 열 수 있어요. 파일은 이 폰에만 저장되고 인터넷에 올라가지 않아요.</p><div id="docs"></div><label class="btn primary" style="margin-top:10px">파일 추가<input id="docfile" type="file" accept="application/pdf,image/*" multiple style="display:none"></label><div class="saved" id="docmsg"></div></section>'+
    '<section class="block"><h3>교통비 내는 법</h3><ul class="tips">'+
    '<li><b>시드니 대중교통</b>은 기차·메트로·버스·페리 모두 교통카드 없이 <b>컨택리스 신용·체크카드</b>(비자·마스터·아멕스)나 휴대폰 결제를 단말기에 찍으면 돼요. 탈 때와 내릴 때 둘 다 찍으세요.</li>'+
    '<li class="warn"><b>한 사람당 카드 한 장</b>이에요. 카드 하나로 두 명 요금을 낼 수 없어서, 두 분이 각자 다른 카드나 폰으로 찍어야 해요. 현금은 받지 않아요.</li>'+
@@ -812,6 +912,17 @@ function infoView(){
    '<tr><td>무료 의약 상담</td><td>감기 등 몸이 불편할 때 같은 카톡으로 현지 한인 약사 상담</td></tr>'+
    '<tr><td>등록 방법</td><td>픽업 직후 친구 추가 → 바우처 사진, 차량 전면 사진, 휴대폰 번호 전송</td></tr></table>'+
    '<p class="prose" style="margin-top:10px">공식 책임은 렌트 회사에 있어서 문제가 생기면 On Road Care에 직접 알려야 해요. 영어가 어려우면 현지 서포트에 먼저 연락하면 대신 소통해 줍니다.</p></section>'+
+   '<section class="block"><h3>캠퍼밴 사용법 (maui 영상 정리)</h3><ul class="tips">'+
+   '<li class="warn"><b>출발 전 위쪽 선반 꼭 닫기:</b> 가장 흔한 실수예요. 열어둔 채 달리면 안의 물건이 다 쏟아져요. 바깥 수납함(가스레인지 칸 등)도 잠그지 않으면 운전 중에 열려요.</li>'+
+   '<li><b>바깥 수납함:</b> 모두 차 키로 열어요. 열쇠 돌리는 방향이 한국과 반대예요. 트렁크 칸에 테이블·의자, 전원 코드, 깨끗한 물 호스, 오수 호스가 있어요. 오수 호스와 깨끗한 물 호스는 절대 섞어 쓰지 마세요.</li>'+
+   '<li><b>전원 연결:</b> 코드의 캡 없는 쪽은 캠핑장 전원 기둥에, 캡 있는 쪽은 캠핑카에 꽂아요. 뺄 때는 버튼을 누르면서 당기세요.</li>'+
+   '<li><b>주입구 구분:</b> 물 채우는 구멍, 오수(WASTE) 배출구, 연료 주입구가 따로 있어요. 차는 디젤이에요. 연료 주입구는 차 문을 먼저 열어야 열려요.</li>'+
+   '<li><b>가스레인지(3구):</b> 바깥 가스통 밸브를 먼저 열고 점화해요. 영상 속 차는 왼쪽이 열림, 오른쪽이 닫힘이었는데 차마다 다를 수 있으니 수령 때 확인하세요.</li>'+
+   '<li><b>스위치 패널:</b> 물탱크·오수탱크 잔량과 배터리 잔량을 볼 수 있어요. 물을 쓰려면 워터펌프를 켜고, 따뜻한 물은 워터히터를 켜고 10~15분 기다려야 나와요. 미디어는 USB를 연결해야 켜져요.</li>'+
+   '<li><b>화장실:</b> 뚜껑을 열고 사용한 뒤 파란 버튼으로 물을 내려요. 변기 통은 바깥 칸에서 빼서 비워요.</li>'+
+   '<li><b>추운 밤:</b> 히터를 켜면 침대 아래 양쪽에서 따뜻한 바람이 나와요. 하우스 배터리를 쓰니 노지에서는 아껴 쓰세요.</li>'+
+   '<li><b>기본 제공:</b> 냄비 3개, 프라이팬, 도마, 칼, 집게, 수저, 접시, 컵, 와인잔, 와인 따개, 주전자, 토스터, 커피포트, 이불·베개·담요·수건. 냉장고는 3~4일치 장을 넣을 만큼 커요.</li>'+
+   '<li><b>반납 전:</b> 먼지를 털고, 오수 호스로 오수를 빼요. 레버 방향(올리면 열림/내리면 잠금)은 차마다 달라 수령 때 직원에게 확인하세요. 우리 예약은 Drop and Go 팩이 있어서 오수·청소는 지점에서 해줘요.</li></ul></section>'+
    '<section class="block"><h3>하우스 배터리 관리</h3><ul class="tips">'+
    '<li class="warn"><b>48시간 안에 한 번은 전원 사이트에서 충전</b>하세요. 노지 1박 뒤 14시간, 노지 2박 연속이면 16시간 이상 충전을 권장하고, 노지 3박 연속은 피하세요. 방전됐다면 24시간 충전이 필요해요.</li>'+
    '<li>하우스 배터리로 돌아가는 것: 냉장고, 실내등, 환풍기, 물 펌프(주방·샤워·화장실), 가스레인지 점화, USB 포트, 디젤 히터. 전자레인지와 벽 콘센트는 외부 전원에 연결했을 때만 됩니다.</li>'+
@@ -824,9 +935,15 @@ function infoView(){
    '<li><b>노지 날(19일, 22일)</b>은 전자레인지와 콘센트가 안 돼요. 가스레인지로 할 수 있는 메뉴로 준비하세요.</li>'+
    '<li>마트에서 맥주와 와인을 살 수 있어요.</li>'+
    '<li><b>24일 반납 후 호주로 음식을 가져갈 수 없어요.</b> 22일 이후엔 조금씩만 사세요.</li></ul></section>'+
+   '<section class="block"><h3>옷 사기 좋은 곳</h3><ul class="tips">'+
+   '<li><b>15일 퀸즈타운 프랭크턴</b>이 가장 좋아요. maui 지점과 장보기 마트 바로 옆에 Kmart·Kathmandu·Macpac(Queenstown Central), The Warehouse·Rebel Sport(Five Mile)가 모여 있어요. 날씨가 예상보다 추우면 여기서 해결하세요.</li>'+
+   '<li><b>저렴하게:</b> Kmart, The Warehouse는 플리스, 비니, 장갑, 우비 같은 기본 옷이 싸요.</li>'+
+   '<li><b>제대로:</b> Kathmandu, Macpac은 방수 재킷과 플리스가 좋고, Icebreaker는 뉴질랜드 메리노 울 브랜드예요. Kathmandu는 세일 폭이 커요.</li>'+
+   '<li><b>그 다음 기회:</b> 16일 퀸즈타운 시내, 17일 와나카(The Warehouse, Macpac), 22일 티마루(Kathmandu, Macpac, Farmers). 18~21일 하웨아·마운트 쿡·테카포 구간은 큰 가게가 없고, 트위젤에 작은 아웃도어 가게가 하나 있어요.</li></ul></section>'+
    '<section class="block"><h3>뉴질랜드에서 먹어볼 것</h3><p class="prose">양갈비, 사슴고기, 연어, 초록입홍합, 미트파이, 피시앤칩스, 호키포키 아이스크림, Whittaker&#8217;s 초콜릿, L&amp;P 음료, 마누카꿀, 센트럴 오타고 피노누아 와인.</p></section>'+
    '<section class="block"><h3>캠핑카 금지 사항</h3><ul class="tips">'+
    '<li class="warn"><b>운행 금지 도로:</b> 크라운 레인지(퀸즈타운–와나카), 스키퍼스 로드, 트레블콘 입구 너머 마운트 아스파이어링 도로, 볼 헛 로드(마운트 쿡), 비포장도로(12km 미만 캠핑장·관광지 진입로는 예외). 위반하면 보험이 무효가 됩니다.</li>'+
+   '<li class="warn"><b>구글맵은 캠핑카 금지 도로를 몰라요.</b> 특히 퀸즈타운 → 와나카는 구글맵이 크라운 레인지(Cardrona Valley Rd)로 안내하는 경우가 많아요. 출발 전 경로에 Cromwell·SH6이 보이는지 확인하고, 금지 도로는 thl RoadTrip 앱으로 확인하세요.</li>'+
    '<li>제한속도 90km/h, 차량 안과 5m 이내 흡연·전자담배 금지.</li>'+
    '<li>노지 위반 벌금·주차 위반은 카드로 청구되고 건당 최대 NZ$35 처리 수수료가 붙어요.</li>'+
    '<li>사고가 나면 시간·장소·상대방 정보를 기록하고, 잘못을 인정하지 말고, 24시간 안에 maui에 연락하세요.</li>'+
@@ -857,7 +974,7 @@ function render(){
     if (c) c.scrollIntoView({block:"nearest",inline:"center"});
     const ta = document.getElementById("note");
     let nt=null;
-    ta.addEventListener("input", ()=>{ state.notes[DAYS[sel].date]=ta.value; clearTimeout(nt); nt=setTimeout(()=>{persist(); document.getElementById("saved").textContent="저장됨";},500); });
+    ta.addEventListener("input", ()=>{ const dd=DAYS[sel].date, val=ta.value; state.notes[dd]=val; clearTimeout(nt); nt=setTimeout(()=>{ setVal("notes", dd, val); document.getElementById("saved").textContent = syncCfg ? "저장됨 · 같이 쓰는 폰에도 반영" : "저장됨"; },700); });
   }
 }
 document.addEventListener("click", e=>{
@@ -868,8 +985,8 @@ document.addEventListener("click", e=>{
   if (t.dataset.tab){ tab=t.dataset.tab; render(); window.scrollTo(0,0); }
   else if (t.dataset.i){ sel=+t.dataset.i; render(); }
   else if (t.dataset.goto){ sel=+t.dataset.goto; tab="day"; render(); window.scrollTo(0,0); }
-  else if (t.dataset.visit){ const k=t.dataset.visit; state.visited[k]=!state.visited[k]; if(!state.visited[k]) delete state.visited[k]; persist(); render(); }
-  else if (t.dataset.check){ const k=t.dataset.check; state.checks[k]=!state.checks[k]; if(!state.checks[k]) delete state.checks[k]; persist(); render(); }
+  else if (t.dataset.visit){ const k=t.dataset.visit; setVal("visited", k, !state.visited[k]); render(); }
+  else if (t.dataset.check){ const k=t.dataset.check; setVal("checks", k, !state.checks[k]); render(); }
 });
 document.addEventListener("keydown", e=>{
   if ((e.key==="Enter"||e.key===" ") && e.target.matches("[data-check],[data-goto]")){ e.preventDefault(); e.target.click(); }
@@ -961,8 +1078,9 @@ async function openViewer(rec){
 }
 document.addEventListener("keydown", e=>{ if (e.key==="Escape") closeViewer(); });
 const _render = render;
-render = function(){ _render(); applyTheme(); if (tab==="info") loadDocs(); if (tab==="day") loadWx(DAYS[sel].date); if (tab==="today") loadWx(tIdx>=0?DAYS[tIdx].date:DAYS[0].date); };
+render = function(){ _render(); applyTheme(); paintSync(); if (tab==="info") loadDocs(); if (tab==="day") loadWx(DAYS[sel].date); if (tab==="today") loadWx(tIdx>=0?DAYS[tIdx].date:DAYS[0].date); };
 render();
+syncNow();
 </script>
 </body>
 </html>

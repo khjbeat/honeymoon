@@ -1,4 +1,4 @@
-const CACHE = "honeymoon-v17";
+const CACHE = "honeymoon-v22";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 // 예약 서류(PDF)를 앱 안에서 보여주는 뷰어. 오프라인에서도 열리도록 미리 저장
 const PDFJS = [
